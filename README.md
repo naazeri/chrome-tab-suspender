@@ -29,3 +29,7 @@ Chrome does not tell extensions how much memory a tab uses. To see it, open Chro
 `node --test` checks the rules in `lib/rules.js`. There is no build step and nothing to install.
 
 `scripts/release.sh 1.1.0` sets the version, runs the tests and publishes the zip as a GitHub release. `scripts/release.sh --build` only makes the zip in `dist/`.
+
+## License
+
+[MIT](LICENSE)
