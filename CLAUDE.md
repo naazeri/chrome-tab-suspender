@@ -20,3 +20,7 @@ Every git and GitHub action of this project (commit, push, pull, tag, release, i
 ## Test
 
 `node --test`
+
+## Docs
+
+`README.md` (English) and `README.fa.md` (Persian) say the same things. Change both together.
