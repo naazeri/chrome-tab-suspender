@@ -54,4 +54,22 @@ document.getElementById('reset').onclick = async () => {
 document.getElementById('shortcuts').onclick = () =>
   chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
 
+// Chrome may skip the suggested shortcuts, so show the ones that really work.
+async function showShortcuts() {
+  const commands = (await chrome.commands.getAll()).filter(({ name }) => name !== '_execute_action');
+  document.getElementById('keys').replaceChildren(
+    ...commands.flatMap(({ description, shortcut }) => [
+      Object.assign(document.createElement('dt'), { textContent: description }),
+      Object.assign(document.createElement('dd'), { textContent: shortcut || 'Not set' }),
+    ]),
+  );
+  document.getElementById('keysHelp').hidden = commands.every(({ shortcut }) => shortcut);
+}
+
+// Coming back from Chrome's shortcuts page.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) showShortcuts();
+});
+
 show(await getSettings());
+await showShortcuts();

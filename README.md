@@ -25,12 +25,14 @@ The steps are the same on Mac and Windows, except for unzipping. Needs Chrome 12
 
 - **Icon:** suspend this tab, all other tabs, or any tab in the list.
 - **Right-click** on a page or the icon: suspend this tab or all other tabs.
-- **Shortcuts:**
+- **Shortcuts** (suggested):
 
   | Action | Windows | Mac |
   |---|---|---|
   | Suspend this tab | `Alt+Shift+S` | `Option+Shift+S` |
   | Suspend other tabs | `Alt+Shift+O` | `Option+Shift+O` |
+
+  Chrome does not always assign these, for example when another extension already uses them. The extension's settings show the shortcuts that are active. If one says **Not set**, open `chrome://extensions/shortcuts`, click the pencil next to it and press the keys you want.
 
 “Other tabs” leaves these alone, though you can still suspend any of them one by one:
 
