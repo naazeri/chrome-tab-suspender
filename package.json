@@ -1,0 +1,1 @@
+{ "name": "tab-suspender", "private": true, "type": "module", "scripts": { "test": "node --test" } }

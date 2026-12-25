@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Suspender settings</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <form id="form">
+    <header>
+      <h1>Tab Suspender settings</h1>
+      <span id="saved" role="status"></span>
+    </header>
+
+    <fieldset>
+      <legend>When to suspend</legend>
+      <label class="row"><input type="radio" name="mode" value="manual">
+        <span>Manual<small>Only when you ask for it.</small></span></label>
+      <label class="row"><input type="radio" name="mode" value="automatic">
+        <span>Automatic<small>Also suspend tabs you have not used for a while.</small></span></label>
+      <label class="indent" id="idle">Suspend after
+        <input type="number" name="idleMinutes" min="1" max="10080" step="1" required> minutes without use</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tabs to leave alone</legend>
+      <p>These apply to “Suspend other tabs” and to automatic mode. You can still suspend any single tab yourself.</p>
+      <label class="row"><input type="checkbox" name="skipAudible"><span>Tabs playing sound</span></label>
+      <label class="row"><input type="checkbox" name="skipPinned"><span>Pinned tabs</span></label>
+      <label class="stack" for="neverSuspend">Sites to never suspend</label>
+      <textarea id="neverSuspend" name="neverSuspend" rows="5" spellcheck="false" aria-describedby="sitesHelp sitesError"
+        placeholder="mail.google.com&#10;example.com/app"></textarea>
+      <small id="sitesHelp">One per line. A site includes its subdomains.</small>
+      <small id="sitesError" class="error" role="alert"></small>
+    </fieldset>
+
+    <fieldset>
+      <legend>“Suspend other tabs” covers</legend>
+      <label class="row"><input type="radio" name="scope" value="all"><span>All windows</span></label>
+      <label class="row"><input type="radio" name="scope" value="window"><span>Current window only</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Appearance and shortcuts</legend>
+      <label class="row"><input type="checkbox" name="showBadge"><span>Show the number of suspended tabs on the icon</span></label>
+      <label class="row"><input type="checkbox" name="showContextMenu"><span>Show actions in the right-click menu</span></label>
+      <button type="button" id="shortcuts">Change keyboard shortcuts</button>
+    </fieldset>
+
+    <button type="button" id="reset">Reset to defaults</button>
+  </form>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

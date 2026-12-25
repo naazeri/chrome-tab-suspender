@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Suspender",
+  "version": "1.0.0",
+  "description": "Free the memory of tabs you are not using. They stay in the tab strip and reload when you click them.",
+  "minimum_chrome_version": "123",
+  "permissions": ["tabs", "storage", "alarms", "contextMenus", "favicon"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Tab Suspender",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "suspend-current": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Suspend this tab"
+    },
+    "suspend-others": {
+      "suggested_key": { "default": "Alt+Shift+O" },
+      "description": "Suspend other tabs"
+    }
+  }
+}

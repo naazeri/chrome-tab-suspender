@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Suspender</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="actions">
+    <button id="current" class="primary">Suspend this tab</button>
+    <button id="others">Suspend other tabs</button>
+  </div>
+  <p id="status" role="status" hidden></p>
+  <main id="tabs"></main>
+  <footer><span id="summary"></span><button id="settings">Settings</button></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
