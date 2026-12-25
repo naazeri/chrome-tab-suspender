@@ -19,7 +19,7 @@
       "description": "Suspend this tab"
     },
     "suspend-others": {
-      "suggested_key": { "default": "Alt+Shift+O" },
+      "suggested_key": { "default": "Alt+Shift+W" },
       "description": "Suspend other tabs"
     }
   }

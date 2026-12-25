@@ -30,7 +30,7 @@ The steps are the same on Mac and Windows, except for unzipping. Needs Chrome 12
   | Action | Windows | Mac |
   |---|---|---|
   | Suspend this tab | `Alt+Shift+S` | `Option+Shift+S` |
-  | Suspend other tabs | `Alt+Shift+O` | `Option+Shift+O` |
+  | Suspend other tabs | `Alt+Shift+W` | `Option+Shift+W` |
 
   Chrome does not always assign these, for example when another extension already uses them. The extension's settings show the shortcuts that are active. If one says **Not set**, open `chrome://extensions/shortcuts`, click the pencil next to it and press the keys you want.
 
