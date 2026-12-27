@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Tab Suspender",
-  "version": "1.0.2",
-  "description": "Free the memory of tabs you are not using. They stay in the tab strip and reload when you click them.",
+  "name": "Toolbelt",
+  "version": "2.0.0",
+  "description": "A set of small browser tools: suspend tabs to free memory, and export tabs to a CSV file.",
   "minimum_chrome_version": "123",
-  "permissions": ["tabs", "storage", "alarms", "contextMenus", "favicon"],
+  "permissions": ["tabs", "storage", "alarms", "contextMenus", "favicon", "downloads"],
   "background": { "service_worker": "background.js", "type": "module" },
   "action": {
-    "default_title": "Tab Suspender",
+    "default_title": "Toolbelt",
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
   },

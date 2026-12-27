@@ -1,0 +1,10 @@
+.suspend .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+.suspend h2 { margin: 8px 6px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.suspend li { display: flex; align-items: center; gap: 4px; }
+.suspend li button { border-color: transparent; background: none; }
+.suspend .open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px; text-align: start; }
+.suspend .current .ellipsis { font-weight: 600; }
+.suspend .suspended img { opacity: .45; filter: grayscale(1); }
+.suspend .suspended .ellipsis, .suspend .state { color: var(--muted); }
+.suspend .state, .suspend li .one { flex: none; padding: 5px 8px; font-size: 12px; }
+.suspend li .one { color: var(--accent); }

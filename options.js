@@ -1,75 +1,57 @@
-import { DEFAULTS, getSettings, saveSettings } from './lib/settings.js';
-import { parseSites } from './lib/rules.js';
+import { element } from './lib/dom.js';
+import { general } from './lib/settings.js';
+import { TOOLS } from './tools/index.js';
 
-const form = document.getElementById('form');
-const fields = form.elements;
-const saved = document.getElementById('saved');
-const sitesError = document.getElementById('sitesError');
-const CHECKBOXES = ['skipAudible', 'skipPinned', 'showBadge', 'showContextMenu'];
-
-function show(settings) {
-  fields.mode.value = settings.mode;
-  fields.scope.value = settings.scope;
-  fields.idleMinutes.value = settings.idleMinutes;
-  fields.neverSuspend.value = settings.neverSuspend.join('\n');
-  for (const name of CHECKBOXES) fields[name].checked = settings[name];
-  fields.idleMinutes.disabled = settings.mode !== 'automatic';
-  sitesError.textContent = '';
-}
+const $ = (id) => document.getElementById(id);
 
 let timer;
 function confirmSaved() {
-  saved.textContent = 'Saved';
+  $('saved').textContent = 'Saved';
   clearTimeout(timer);
-  timer = setTimeout(() => (saved.textContent = ''), 2000);
+  timer = setTimeout(() => ($('saved').textContent = ''), 2000);
 }
 
-form.addEventListener('change', async () => {
-  fields.idleMinutes.disabled = fields.mode.value !== 'automatic';
-  if (!fields.idleMinutes.disabled && !fields.idleMinutes.reportValidity()) return;
+// Each tool with settings draws its own part and returns { reset }.
+const parts = [];
+for (const tool of TOOLS.filter(({ hasOptions }) => hasOptions)) {
+  const root = element('form', {});
+  root.addEventListener('submit', (event) => event.preventDefault());
+  $('tools').append(element('h2', { textContent: tool.title }), root);
+  const { mount } = await import(`./tools/${tool.id}/options.js`);
+  parts.push(await mount(root, confirmSaved));
+}
 
-  const { sites, invalid } = parseSites(fields.neverSuspend.value);
-  sitesError.textContent = invalid.length ? `Not a site address, so not saved: ${invalid.join(', ')}` : '';
-
-  const settings = {
-    mode: fields.mode.value,
-    scope: fields.scope.value,
-    idleMinutes: fields.idleMinutes.valueAsNumber || DEFAULTS.idleMinutes,
-    neverSuspend: sites,
-  };
-  for (const name of CHECKBOXES) settings[name] = fields[name].checked;
-  await saveSettings(settings);
-  confirmSaved();
-});
-
-form.addEventListener('submit', (event) => event.preventDefault());
-
-document.getElementById('reset').onclick = async () => {
-  if (!confirm('Reset all settings to defaults? Your list of sites will be cleared.')) return;
-  await saveSettings({ ...DEFAULTS });
-  show(DEFAULTS);
+const menu = $('showContextMenu');
+menu.checked = (await general.get()).showContextMenu;
+menu.onchange = async () => {
+  await general.save({ showContextMenu: menu.checked });
   confirmSaved();
 };
 
-document.getElementById('shortcuts').onclick = () =>
-  chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+$('reset').onclick = async () => {
+  if (!confirm('Reset the settings of all tools to defaults? Your list of sites will be cleared.')) return;
+  await general.save({ ...general.defaults });
+  menu.checked = general.defaults.showContextMenu;
+  for (const part of parts) await part.reset();
+  confirmSaved();
+};
+
+$('shortcuts').onclick = () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
 
 // Chrome may skip the suggested shortcuts, so show the ones that really work.
 async function showShortcuts() {
   const commands = (await chrome.commands.getAll()).filter(({ name }) => name !== '_execute_action');
-  document.getElementById('keys').replaceChildren(
+  $('keys').replaceChildren(
     ...commands.flatMap(({ description, shortcut }) => [
-      Object.assign(document.createElement('dt'), { textContent: description }),
-      Object.assign(document.createElement('dd'), { textContent: shortcut || 'Not set' }),
+      element('dt', { textContent: description }),
+      element('dd', { textContent: shortcut || 'Not set' }),
     ]),
   );
-  document.getElementById('keysHelp').hidden = commands.every(({ shortcut }) => shortcut);
+  $('keysHelp').hidden = commands.every(({ shortcut }) => shortcut);
 }
 
 // Coming back from Chrome's shortcuts page.
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) showShortcuts();
 });
-
-show(await getSettings());
 await showShortcuts();

@@ -1,4 +1,4 @@
-import { getSettings } from './settings.js';
+import { settings as store } from './settings.js';
 import { isEligible, isIdle, isSuspended, pickSuccessor } from './rules.js';
 
 /** Suspends one tab the user pointed at; exceptions do not apply. Returns { suspended, failed }. */
@@ -16,13 +16,13 @@ export async function suspendTab(tabId) {
 }
 
 export async function suspendOthers(windowId) {
-  const settings = await getSettings();
+  const settings = await store.get();
   const tabs = await chrome.tabs.query(settings.scope === 'window' ? { windowId } : {});
   return discardAll(tabs.filter((tab) => isEligible(tab, settings)));
 }
 
 export async function suspendIdle(leftAt) {
-  const settings = await getSettings();
+  const settings = await store.get();
   if (settings.mode !== 'automatic') return { suspended: 0, failed: [] };
   const now = Date.now();
   const tabs = await chrome.tabs.query({});

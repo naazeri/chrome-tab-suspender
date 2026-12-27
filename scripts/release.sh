@@ -6,13 +6,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REPO=naazeri/chrome-tab-suspender
+REPO=naazeri/toolbelt
 EMAIL=10836577+naazeri@users.noreply.github.com
 fail() { echo "Error: $*" >&2; exit 1; }
 manifest_version() { node -p 'JSON.parse(fs.readFileSync("manifest.json", "utf8")).version'; }
 
 build() {
-  zip="dist/tab-suspender-$(manifest_version).zip"
+  zip="dist/toolbelt-$(manifest_version).zip"
   mkdir -p dist
   # Everything committed except development files; manifest.json stays at the top level.
   git archive --format=zip -o "$zip" HEAD -- . \
@@ -57,4 +57,4 @@ else
   git tag -a "$tag" -m "$tag"
 fi
 git push --atomic origin main "$tag"
-gh release create "$tag" "$zip" --repo "$REPO" --verify-tag --title "Tab Suspender $version" --generate-notes
+gh release create "$tag" "$zip" --repo "$REPO" --verify-tag --title "Toolbelt $version" --generate-notes

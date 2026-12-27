@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULTS } from '../lib/settings.js';
-import { isEligible, isIdle, isSuspended, matchesSite, parseSites, pickSuccessor } from '../lib/rules.js';
+import { settings } from '../tools/suspend/settings.js';
+import { isEligible, isIdle, isSuspended, matchesSite, parseSites, pickSuccessor } from '../tools/suspend/rules.js';
+
+const DEFAULTS = settings.defaults;
 
 const tab = (props) => ({ id: 1, url: 'https://example.com/', status: 'complete', ...props });
 

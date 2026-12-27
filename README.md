@@ -1,29 +1,38 @@
 [فارسی](README.fa.md)
 
-# Tab Suspender
+# Toolbelt
 
-A Chrome extension that frees the memory of tabs you are not using. A suspended tab stays in the tab strip and reloads when you click it, so anything typed into the page is lost.
+A Chrome extension with a set of small tools. It was called Tab Suspender until version 1.
 
-It uses Chrome's own `chrome.tabs.discard()`, the same mechanism as Memory Saver. It never reads page content, and nothing leaves the browser.
+- **Suspend tabs:** free the memory of tabs you are not using.
+- **Export tabs:** save the addresses and titles of the tabs you pick to a CSV file.
+
+It never reads page content, and nothing leaves the browser.
 
 ## Install
 
 The steps are the same on Mac and Windows, except for unzipping. Needs Chrome 123 or later.
 
-1. Download the `tab-suspender` zip from the [latest release](https://github.com/naazeri/chrome-tab-suspender/releases/latest).
+1. Download the `toolbelt` zip from the [latest release](https://github.com/naazeri/toolbelt/releases/latest).
 2. Unzip it into a folder you will keep, because Chrome runs the extension from there.
    - **Mac:** double-click the zip.
    - **Windows:** right-click the zip and choose **Extract All**. Double-clicking only shows what is inside.
 3. Open `chrome://extensions` in the Chrome profile you want.
 4. Turn on **Developer mode**.
 5. Click **Load unpacked** and pick the folder that contains `manifest.json`.
-6. Pin the moon icon from Chrome's extensions menu.
+6. Pin the toolbox icon from Chrome's extensions menu.
 
 **To update:** replace the files in that same folder with the new release, then press the reload button on the extension's card in `chrome://extensions`. Your settings are kept.
 
 ## Use
 
-- **Icon:** suspend this tab, all other tabs, or any tab in the list.
+Click the icon and pick a tool in the side bar. The popup opens with the tool you used last.
+
+### Suspend tabs
+
+A suspended tab stays in the tab strip and reloads when you click it, so anything typed into the page is lost. This uses Chrome's own `chrome.tabs.discard()`, the same mechanism as Memory Saver.
+
+- **Popup:** suspend this tab, all other tabs, or any tab in the list.
 - **Right-click** on a page or the icon: suspend this tab or all other tabs.
 - **Shortcuts** (suggested):
 
@@ -41,9 +50,20 @@ The steps are the same on Mac and Windows, except for unzipping. Needs Chrome 12
 - tabs playing sound
 - sites you list in the settings
 
+### Export tabs
+
+Lists the tabs of all windows, grouped by window. Tick the ones you want, then:
+
+- **Export CSV** saves a file such as `tabs-2026-12-27-1730.csv` with the columns `url` and `title` in Chrome's downloads folder.
+- **Copy URLs** copies the addresses, one per line.
+
+**Select all** ticks the tabs of every window, and clears them all when you click it again. The box next to a window's name does the same for that window. `Shift`+click ticks or clears a range. While you search, these boxes cover only the tabs shown; ticked tabs that are not shown are still exported.
+
+A title that starts with `=`, `+`, `-` or `@` gets a `'` in front, so that a spreadsheet does not run it as a formula.
+
 ## Settings
 
-Open them with the **Settings** button in the popup.
+Open them with the button at the bottom of the side bar.
 
 | Setting | Default |
 |---|---|
@@ -63,7 +83,7 @@ Chrome does not tell extensions how much memory a tab uses. To see it, open Chro
 
 ## Develop
 
-Plain JavaScript, with no build step and nothing to install. `node --test` checks the rules in `lib/rules.js`.
+Plain JavaScript, with no build step and nothing to install. `node --test` runs the tests. Each tool is a folder in `tools/`; `CLAUDE.md` explains how to add one.
 
 `scripts/release.sh 1.1.0` sets the version, runs the tests and publishes the zip as a GitHub release. `scripts/release.sh --build` only makes the zip in `dist/`, from the last commit.
 
